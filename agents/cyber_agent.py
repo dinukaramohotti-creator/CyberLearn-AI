@@ -1,26 +1,21 @@
 import os
 import sys
 from pathlib import Path
-
 from dotenv import load_dotenv
 from groq import Groq
 
 
-# Project root path
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 sys.path.insert(0, str(PROJECT_ROOT))
 
 
-# Import RAG retriever
 from rag.retrieve import retrieve_documents
 
 
-# Load environment variables
 load_dotenv(PROJECT_ROOT / ".env")
 
 
-# Get Groq API key
 api_key = os.getenv("GROQ_API_KEY")
 
 
@@ -30,7 +25,6 @@ if not api_key:
     )
 
 
-# Groq client
 client = Groq(
     api_key=api_key
 )
@@ -42,14 +36,15 @@ def ask_cyber_agent(question):
     print("Searching cybersecurity knowledge base...")
 
 
-    # Retrieve documents from ChromaDB
     results = retrieve_documents(question)
 
 
     documents = results["documents"][0]
 
+    metadatas = results["metadatas"][0]
 
-    # Combine retrieved text
+
+
     context = "\n\n".join(documents)
 
 
@@ -60,11 +55,12 @@ def ask_cyber_agent(question):
 
 You are CyberLearn AI, a cybersecurity learning assistant.
 
-Answer the question using only the provided cybersecurity documents.
+Answer the question using only the cybersecurity
+knowledge provided below.
 
 Explain clearly using simple language.
 
-If the answer is not available in the documents,
+If the answer is not available in the knowledge base,
 say:
 
 "I could not find this information in my knowledge base."
@@ -112,7 +108,40 @@ Answer:
         )
 
 
-        return response.choices[0].message.content
+        answer = response.choices[0].message.content
+
+
+
+        sources = []
+
+
+        for metadata in metadatas:
+
+            if metadata:
+
+                source = metadata.get(
+                    "source",
+                    "Unknown"
+                )
+
+                sources.append(source)
+
+
+
+        unique_sources = list(set(sources))
+
+
+        source_text = "\n\n### Sources:\n"
+
+
+        for source in unique_sources:
+
+            source_text += f"- {source}\n"
+
+
+
+        return answer + source_text
+
 
 
     except Exception as error:
@@ -127,8 +156,6 @@ Answer:
 
 
 
-
-# Test only when running this file directly
 if __name__ == "__main__":
 
 

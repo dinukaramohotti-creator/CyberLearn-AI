@@ -3,17 +3,20 @@ import streamlit as st
 from agents.cyber_agent import ask_cyber_agent
 
 
+# Page 
 st.set_page_config(
     page_title="CyberLearn AI",
-    page_icon="🛡️",
+    page_icon="",
     layout="centered"
 )
 
-st.sidebar.title("🛡️ CyberLearn AI")
+
+st.sidebar.title(" CyberLearn AI")
 
 st.sidebar.write(
     "Your cybersecurity learning assistant"
 )
+
 
 st.sidebar.subheader("Example Questions")
 
@@ -24,17 +27,22 @@ examples = [
     "How to protect against cyber attacks?"
 ]
 
+
 for example in examples:
-    st.sidebar.write("• " + example)
+    st.sidebar.write(
+        "• " + example
+    )
 
 
 if st.sidebar.button("Clear Chat"):
+
     st.session_state.messages = []
+
     st.rerun()
 
 
 
-st.title("🛡️ CyberLearn AI")
+st.title(" CyberLearn AI")
 
 st.write(
     "Ask cybersecurity questions and learn using "
@@ -42,14 +50,21 @@ st.write(
 )
 
 
+
 if "messages" not in st.session_state:
+
     st.session_state.messages = []
+
 
 
 for message in st.session_state.messages:
 
     with st.chat_message(message["role"]):
-        st.markdown(message["content"])
+
+        st.markdown(
+            message["content"]
+        )
+
 
 
 question = st.chat_input(
@@ -57,7 +72,9 @@ question = st.chat_input(
 )
 
 
+
 if question:
+
 
     st.session_state.messages.append(
         {
@@ -66,19 +83,26 @@ if question:
         }
     )
 
+
     with st.chat_message("user"):
+
         st.markdown(question)
+
 
 
     with st.chat_message("assistant"):
 
+
         with st.spinner(
-            "CyberLearn AI is searching the knowledge base..."
+            " Searching cybersecurity knowledge base..."
         ):
 
             answer = ask_cyber_agent(question)
 
+
+
         st.markdown(answer)
+
 
 
     st.session_state.messages.append(
