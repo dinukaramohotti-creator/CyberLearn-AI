@@ -1,5 +1,4 @@
-from vector_store import get_vector_store
-
+from rag.vector_store import get_vector_store
 
 def retrieve_documents(question):
     collection = get_vector_store()
