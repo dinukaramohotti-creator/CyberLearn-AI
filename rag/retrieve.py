@@ -13,6 +13,7 @@ def retrieve_documents(question):
 
 
 if __name__ == "__main__":
+
     question = "What is phishing?"
 
     results = retrieve_documents(question)
@@ -23,20 +24,20 @@ if __name__ == "__main__":
     documents = results["documents"][0]
     metadatas = results["metadatas"][0]
 
-for index, document in enumerate(documents):
+    for index, document in enumerate(documents):
 
-    print("\n--------------------------------")
-    print("Result:", index + 1)
+        print("\n--------------------------------")
+        print("Result:", index + 1)
 
-    metadata = metadatas[index]
+        metadata = metadatas[index]
 
-    if metadata is not None:
-        print("Source:", metadata.get(
-            "source",
-            "Source not available"
-        ))
-    else:
-        print("Source: Not stored yet")
+        if metadata is not None:
+            print("Source:", metadata.get(
+                "source",
+                "Source not available"
+            ))
+        else:
+            print("Source: Not stored yet")
 
-    print("\nContent:")
-    print(document[:500])
+        print("\nContent:")
+        print(document[:500])
