@@ -1,9 +1,5 @@
 streamlit
-langchain
-langchain-community
-langgraph
 chromadb
 pypdf
 python-dotenv
-openai
-sentence-transformers
+groq
