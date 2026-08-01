@@ -3,15 +3,37 @@ import streamlit as st
 from agents.cyber_agent import ask_cyber_agent
 
 
-# Page settings
 st.set_page_config(
     page_title="CyberLearn AI",
     page_icon="🛡️",
     layout="centered"
 )
 
+st.sidebar.title("🛡️ CyberLearn AI")
 
-# Title
+st.sidebar.write(
+    "Your cybersecurity learning assistant"
+)
+
+st.sidebar.subheader("Example Questions")
+
+examples = [
+    "What is phishing?",
+    "Explain malware",
+    "What is a firewall?",
+    "How to protect against cyber attacks?"
+]
+
+for example in examples:
+    st.sidebar.write("• " + example)
+
+
+if st.sidebar.button("Clear Chat"):
+    st.session_state.messages = []
+    st.rerun()
+
+
+
 st.title("🛡️ CyberLearn AI")
 
 st.write(
@@ -20,28 +42,23 @@ st.write(
 )
 
 
-# Create chat history
 if "messages" not in st.session_state:
     st.session_state.messages = []
 
 
-# Display previous messages
 for message in st.session_state.messages:
 
     with st.chat_message(message["role"]):
         st.markdown(message["content"])
 
 
-# Get user question
 question = st.chat_input(
     "Ask a cybersecurity question..."
 )
 
 
-# Process the question
 if question:
 
-    # Save and display user question
     st.session_state.messages.append(
         {
             "role": "user",
@@ -53,7 +70,6 @@ if question:
         st.markdown(question)
 
 
-    # Generate AI answer
     with st.chat_message("assistant"):
 
         with st.spinner(
@@ -65,7 +81,6 @@ if question:
         st.markdown(answer)
 
 
-    # Save AI answer
     st.session_state.messages.append(
         {
             "role": "assistant",
